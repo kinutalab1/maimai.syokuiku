@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>もぐもぐチャレンジ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card card">
+      <div class="login-mascot">🦁</div>
+      <h1>もぐもぐチャレンジ</h1>
+      <p>きょうもたのしく、よくかんでたべよう！</p>
+      <label>なまえ</label>
+      <input id="childName" type="text" placeholder="れい：まいちゃん" />
+      <label>ログインする人</label>
+      <div class="login-choice">
+        <button class="role selected" data-role="child">こども</button>
+        <button class="role" data-role="parent">ほごしゃ</button>
+      </div>
+      <button class="login-btn" id="loginBtn">はじめる ▶</button>
+      <small>※研究用の試作品です。入力した内容はこのブラウザ内だけで使います。</small>
+    </div>
+  </section>
+
+  <div class="app hidden" id="app">
+    <header class="top">
+      <div class="profile card">
+        <div class="lion-mini">🦁</div>
+        <div><h2 id="profileName">らいおんくん</h2><span>レベル 3</span></div>
+        <div class="points">⭐<b id="points">1250</b><small>ポイント</small></div>
+      </div>
+      <h1>きょうもがんばろう！</h1>
+      <div class="actions"><button>🎁<br>おしらせ</button><button>⚙️<br>せってい</button></div>
+    </header>
+
+    <main class="hero">
+      <section class="mascot">
+        <div class="bubble">いっしょに<br>がんばろうね！</div>
+        <div class="lion">🦁</div>
+      </section>
+
+      <section class="menu card">
+        <button class="tile pink" data-jump="record">🥣<b>きょうのきろく</b><small>たべたことをきろくしよう！</small></button>
+        <button class="tile yellow" data-jump="quiz">💡<b>クイズにちょうせん</b><small>たのしくまなんでポイントゲット！</small></button>
+        <button class="tile green" data-jump="stamp">🗓️<b>スタンプカレンダー</b><small>ごほうびをもらおう！</small></button>
+        <button class="tile blue" data-jump="video">▶️<b>どうがをみる</b><small>たべることのどうがをみよう！</small></button>
+        <button class="tile purple" data-jump="column">📖<b>けんこうコラム</b><small>からだにいいことをよんでみよう！</small></button>
+      </section>
+    </main>
+
+    <section class="dashboard">
+      <div class="panel" id="record">
+        <h2>きょうのきろく 🦁</h2>
+        <p>たべたじかんをえらんで、かんそうをおしてね！</p>
+        <div class="rows" id="recordRows"></div>
+        <button class="mainBtn" id="saveRecord">きろくのれきしをみる ▶</button>
+      </div>
+
+      <div class="panel" id="quiz">
+        <h2>クイズにちょうせん 🦁</h2>
+        <div class="badge">レベル：かんたん</div><span class="qcount">もんだい 1/5</span>
+        <h3 id="question">この やさいは なんでしょう？</h3>
+        <div class="food" id="food">🥕</div>
+        <div class="answerGrid">
+          <button data-answer="にんじん">にんじん</button><button data-answer="トマト">トマト</button>
+          <button data-answer="だいこん">だいこん</button><button data-answer="きゅうり">きゅうり</button>
+        </div>
+        <button class="mainBtn" id="nextQuiz">つぎのもんだいへ ▶</button>
+      </div>
+
+      <div class="panel" id="stamp">
+        <h2>スタンプカレンダー 🦁</h2>
+        <div class="month"><button>‹</button><b>2026ねん 6がつ</b><button>›</button></div>
+        <div class="calendar" id="calendar"></div>
+        <div class="reward"><div>つづけたにっすう<br><b>7日!</b></div><div>つぎのスタンプまで<br><b>🌈 あと7日!</b></div></div>
+      </div>
+
+      <div class="panel" id="video">
+        <h2>どうがをみる 🦁</h2>
+        <div class="videos">
+          <div>🧒👧 よくかんでたべるといいことがあるよ！ <b>1:45</b></div>
+          <div>🍚 すききらいしないでたべよう！ <b>1:53</b></div>
+          <div>🙊 しょくじのマナーをまなぼう！ <b>1:48</b></div>
+          <div>🥦 やさいをたべるとげんきになるよ！ <b>1:59</b></div>
+          <div>🌞 あさごはんをたべるたいせつさ <b>1:50</b></div>
+        </div>
+        <button class="mainBtn">すべてのどうがをみる ▶</button>
+      </div>
+    </section>
+
+    <section class="extra panel" id="column">
+      <h2>けんこうコラム</h2>
+      <p>よくかむと、たべものがおなかにやさしくなります。ひとくち30かいをめざして、ゆっくりたべよう！</p>
+    </section>
+
+    <nav class="bottom card">
+      <a href="#">🏠<br>ホーム</a><a href="#record">🥣<br>きょうのきろく</a><a href="#quiz">💡<br>クイズ</a><a href="#stamp">🗓️<br>スタンプ</a><a href="#video">▶️<br>どうが</a><a href="#column">📖<br>けんこうコラム</a><a href="#">📊<br>かむ力チェック</a>
+    </nav>
+  </div>
+  <button class="logout" id="logoutBtn">ログアウト</button>
+  <script src="script.js"></script>
+</body>
+</html>
